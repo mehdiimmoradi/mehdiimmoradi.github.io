@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mehdi Moradi — Projects</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 3rem; }
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 4px; padding: 1.5rem;
+      display: flex; flex-direction: column;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover { border-color: var(--accent); box-shadow: 0 4px 20px rgba(42,92,69,0.08); }
+    .project-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; }
+    .project-lang { font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
+    .project-status { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    .project-card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.5rem; }
+    .project-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.55; flex: 1; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.9rem 0; }
+    .project-links { display: flex; gap: 0.8rem; margin-top: auto; }
+    .project-links a {
+      font-family: var(--font-mono); font-size: 0.65rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      border-bottom: 1px solid var(--border); transition: color 0.2s, border-color 0.2s;
+    }
+    .project-links a:hover { color: var(--accent); border-color: var(--accent); }
+    .section-divider {
+      font-family: var(--font-mono); font-size: 0.68rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted); margin: 2.5rem 0 1.5rem;
+      padding-bottom: 0.5rem; border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 580px) { .projects-grid { grid-template-columns: 1fr; } }
+  </style>
+<link rel="stylesheet" href="css/site-polish.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<nav>
+  <a class="nav-logo" href="index.html">Mehdi Moradi</a>
+  <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+<li><a href="index.html">About</a></li>
+<li><a href="publications.html">Publications</a></li>
+<li><a href="cv.html">CV</a></li>
+<li><a href="projects.html" class="active">Projects</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+<main id="main-content">
+  <div class="page-header fade-up">
+    <p class="eyebrow">Research &amp; Design</p>
+    <h1>Projects</h1>
+<p class="page-intro">Machine design, loss analysis and additive manufacturing work from my PhD at the University of Cape Town.</p>
+  </div>
+  <a class="feature-link fade-up" href="publications.html"><span>PhD research &middot; University of Cape Town</span><strong>3D-printed rotors for axial-flux machines</strong><p>How can additive manufacturing build rotors with lower eddy-current loss, while keeping as much iron as possible? From field-modulation analysis to printed Fe&ndash;6.5%Si coupons. See the publications &rarr;</p></a>
+  <p class="section-divider fade-up">Machine design</p>
+  <div class="projects-grid">
+    <div class="project-card fade-up"><div class="project-meta"><span class="project-lang">ANSYS Maxwell · HPC</span><span class="project-status">Completed</span></div><h3>6 kW axial-flux FSPM generator</h3><p class="project-desc">Analytical sizing and 3D/2D finite-element design of a 250 r/min axial-flux flux-switching PM generator, followed by parameterised optimisation and a design exploration on high-performance computing.</p><div class="project-tags"><span class="tag">Axial flux</span><span class="tag">FEA</span><span class="tag">Optimisation</span></div><div class="project-links"></div></div>
+    <div class="project-card fade-up"><div class="project-meta"><span class="project-lang">ANSYS Maxwell 3D</span><span class="project-status">Published 2023</span></div><h3>Additively manufactured windings</h3><p class="project-desc">A 1 kW axial-flux switched DC-excited machine used to compare conventional and AM windings by 3D FEA. Presented at ICEMS 2023.</p><div class="project-tags"><span class="tag">Additive manufacturing</span><span class="tag">Windings</span><span class="tag">3D FEA</span></div><div class="project-links"></div></div>
+  </div>
+  <p class="section-divider fade-up">Losses and materials</p>
+  <div class="projects-grid">
+    <div class="project-card fade-up"><div class="project-meta"><span class="project-lang">Python · Maxwell</span><span class="project-status">Active</span></div><h3>Where rotor loss comes from</h3><p class="project-desc">Air-gap and rotor-frame harmonics explained with field-modulation theory and checked against Maxwell and a Python finite-volume solver, using a validated model of a 12/14 prototype.</p><div class="project-tags"><span class="tag">Eddy currents</span><span class="tag">Harmonics</span><span class="tag">Field modulation</span></div><div class="project-links"></div></div>
+    <div class="project-card fade-up"><div class="project-meta"><span class="project-lang">LPBF · CSIR</span><span class="project-status">Active</span></div><h3>Printed Fe–6.5%Si rotors</h3><p class="project-desc">Skin-depth and segmentation study, slit patterns for laser powder-bed fusion, and test coupons built with the CSIR to measure B–H curves, loss, resistivity and retained slit width.</p><div class="project-tags"><span class="tag">Fe–6.5%Si</span><span class="tag">Segmentation</span><span class="tag">Coupon tests</span></div><div class="project-links"></div></div>
+  </div>
+  <p class="section-divider fade-up">Writing</p>
+  <div class="projects-grid">
+    <div class="project-card fade-up"><div class="project-meta"><span class="project-lang">Review paper</span><span class="project-status">In preparation</span></div><h3>Axial-field flux-switching PM machines</h3><p class="project-desc">A systematic review of the history, operating principles and topologies of axial-field flux-switching permanent-magnet machines.</p><div class="project-tags"><span class="tag">Review</span><span class="tag">FSPM</span><span class="tag">Topologies</span></div><div class="project-links"></div></div>
+  </div>
+</main>
+<footer>
+  © 2026 Mehdi Moradi · Hosted on <a href="https://pages.github.com">GitHub Pages</a>
+</footer>
+
+</body>
+</html>

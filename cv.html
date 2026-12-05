@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mehdi Moradi — CV</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .cv-download-bar {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 2.5rem; padding: 1rem 1.3rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .cv-download-bar p { font-size: 0.85rem; color: var(--muted); flex: 1; }
+
+    .cv-tab-bar { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .cv-tab-btn {
+      font-family: var(--font-mono); font-size: 0.62rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.38rem 1rem; border-radius: 999px;
+      border: 1px solid var(--border); background: transparent;
+      cursor: pointer; color: var(--muted); transition: all 0.2s;
+    }
+    .cv-tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .cv-tab-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+    .cv-panel { display: none; }
+    .cv-panel.active { display: block; animation: fadeUp 0.35s ease both; }
+
+    .cv-block { margin-bottom: 3.5rem; }
+    .cv-block-title {
+      font-family: var(--font-serif); font-size: 1.45rem; font-weight: 500;
+      color: var(--text); letter-spacing: -0.01em;
+      margin-bottom: 1.2rem; padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .cv-block-title::before {
+      content: ''; width: 3px; height: 1em;
+      background: var(--accent); border-radius: 2px; flex-shrink: 0;
+    }
+
+    .cv-item {
+      display: grid; grid-template-columns: 110px 1fr;
+      gap: 1.5rem; padding: 1.2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cv-item:last-child { border-bottom: none; }
+    .cv-date {
+      font-family: var(--font-mono); font-size: 0.63rem;
+      color: var(--muted); padding-top: 0.22rem;
+      line-height: 1.5; letter-spacing: 0.03em;
+    }
+    .cv-role { font-weight: 500; font-size: 0.96rem; margin-bottom: 0.18rem; color: var(--text); }
+    .cv-org { color: var(--accent); font-size: 0.83rem; font-style: italic; margin-bottom: 0.35rem; }
+    .cv-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+    .cv-desc em { color: var(--text); font-style: italic; }
+
+    .awards-list { list-style: none; }
+    .award-item {
+      display: grid; grid-template-columns: 50px 1fr;
+      gap: 1.2rem; align-items: start;
+      padding: 0.85rem 0; border-bottom: 1px solid var(--border);
+    }
+    .award-item:last-child { border-bottom: none; }
+    .award-year { font-family: var(--font-mono); font-size: 0.63rem; color: var(--accent); padding-top: 0.12rem; }
+    .award-text { font-size: 0.92rem; color: var(--text); line-height: 1.5; }
+
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .skill-group-name {
+      font-family: var(--font-mono); font-size: 0.6rem;
+      letter-spacing: 0.12em; color: var(--muted);
+      text-transform: uppercase; margin-bottom: 0.65rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    .refs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .ref-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.3rem 1.4rem;
+      transition: border-color 0.2s;
+    }
+    .ref-card:hover { border-color: var(--accent); }
+    .ref-name { font-weight: 500; font-size: 0.96rem; margin-bottom: 0.18rem; }
+    .ref-title { font-size: 0.82rem; color: var(--muted); font-style: italic; margin-bottom: 0.1rem; }
+    .ref-inst { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .ref-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .ref-links a {
+      font-family: var(--font-mono); font-size: 0.6rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      padding: 0.22rem 0.6rem; border: 1px solid var(--border);
+      border-radius: 3px; transition: all 0.2s;
+    }
+    .ref-links a:hover { color: white; background: var(--accent); border-color: var(--accent); }
+
+    /* Publications */
+    .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .filter-btn {
+      font-family: var(--font-mono); font-size: 0.63rem;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 0.32rem 0.85rem; border-radius: 2px;
+      border: 1px solid var(--border); background: none;
+      cursor: pointer; color: var(--muted); transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+    .pub-year-group { margin-bottom: 2.5rem; }
+    .pub-year-heading {
+      font-family: var(--font-mono); font-size: 0.68rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 1rem;
+      padding-bottom: 0.5rem; border-bottom: 1px solid var(--border);
+    }
+    .pub-item {
+      display: grid; grid-template-columns: 4px 1fr;
+      gap: 1.4rem; padding: 1.1rem 0; border-bottom: 1px solid var(--border);
+    }
+    .pub-item:last-child { border-bottom: none; }
+    .pub-accent-bar { width: 4px; background: var(--accent-light); border-radius: 2px; margin-top: 4px; flex-shrink: 0; }
+    .pub-accent-bar.submitted { background: #aaa; }
+    .pub-title { font-size: 0.98rem; font-weight: 500; margin-bottom: 0.22rem; line-height: 1.4; }
+    .pub-authors { font-size: 0.86rem; color: var(--muted); font-style: italic; margin-bottom: 0.28rem; }
+    .pub-authors strong { color: var(--text); font-style: normal; }
+    .pub-venue { font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.04em; margin-bottom: 0.5rem; }
+    .pub-venue.submitted-venue { color: var(--muted); }
+    .pub-badge {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.55rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.15rem 0.5rem; border-radius: 2px;
+      margin-left: 0.5rem; vertical-align: middle;
+    }
+    .pub-badge.inpress { background: #e8f4e8; color: #2d7a2d; }
+    .pub-badge.under-review { background: #f0f0f0; color: #666; }
+    .pub-links { display: flex; gap: 1rem; }
+    .pub-links a {
+      font-family: var(--font-mono); font-size: 0.62rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      border-bottom: 1px solid var(--border); transition: color 0.2s, border-color 0.2s;
+    }
+    .pub-links a:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* Software */
+    .software-item {
+      display: grid; grid-template-columns: 4px 1fr;
+      gap: 1.4rem; padding: 1.1rem 0; border-bottom: 1px solid var(--border);
+    }
+    .software-item:last-child { border-bottom: none; }
+    .software-accent-bar { width: 4px; background: #4a9eff; border-radius: 2px; margin-top: 4px; flex-shrink: 0; }
+    .software-name { font-size: 0.98rem; font-weight: 500; margin-bottom: 0.18rem; }
+    .software-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 0.4rem; }
+    .software-meta { font-family: var(--font-mono); font-size: 0.63rem; color: var(--accent); margin-bottom: 0.4rem; }
+
+    /* Conferences */
+    .conf-item {
+      display: grid; grid-template-columns: 60px 1fr;
+      gap: 1.4rem; padding: 1.1rem 0; border-bottom: 1px solid var(--border);
+    }
+    .conf-item:last-child { border-bottom: none; }
+    .conf-year { font-family: var(--font-mono); font-size: 0.63rem; color: var(--muted); padding-top: 0.22rem; }
+    .conf-title { font-size: 0.96rem; font-weight: 500; margin-bottom: 0.15rem; }
+    .conf-authors { font-size: 0.84rem; color: var(--muted); font-style: italic; margin-bottom: 0.2rem; }
+    .conf-venue { font-family: var(--font-mono); font-size: 0.63rem; color: var(--accent); margin-bottom: 0.35rem; }
+    .conf-scope {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.55rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.15rem 0.5rem; border-radius: 2px;
+    }
+    .conf-scope.intl { background: #e8f0ff; color: #2a5dcc; }
+    .conf-scope.natl { background: #fff3e8; color: #b86a00; }
+
+    /* ── Postdoc project links ── */
+    .postdoc-projects {
+      margin-top: 0.9rem;
+      display: flex; flex-direction: column; gap: 0.45rem;
+    }
+    .postdoc-link {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.6rem 0.9rem;
+      background: var(--accent-light); border: 1px solid var(--border2);
+      border-radius: var(--radius); text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .postdoc-link:hover {
+      background: #ddd6fe; border-color: var(--accent);
+      transform: translateX(3px);
+    }
+    .postdoc-icon { font-size: 1rem; flex-shrink: 0; }
+    .postdoc-link-text {
+      display: flex; flex-direction: column; flex: 1;
+    }
+    .postdoc-link-label {
+      font-family: var(--font-mono); font-size: 0.57rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.08rem;
+    }
+    .postdoc-link-title {
+      font-size: 0.84rem; font-weight: 500; color: var(--text);
+    }
+    .postdoc-arrow {
+      font-family: var(--font-mono); font-size: 0.8rem;
+      color: var(--accent); flex-shrink: 0;
+    }
+
+    @media (max-width: 580px) {
+      .cv-item { grid-template-columns: 1fr; gap: 0.3rem; }
+      .cv-date { font-size: 0.7rem; padding-bottom: 0.1rem; }
+      .skills-grid, .refs-grid { grid-template-columns: 1fr; }
+      .conf-item { grid-template-columns: 1fr; gap: 0.3rem; }
+    }
+  </style>
+  <style>
+    .filter-bar { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .filter-btn {
+      font-family: var(--font-mono); font-size: 0.68rem;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 0.35rem 0.9rem; border-radius: 2px;
+      border: 1px solid var(--border); background: none;
+      cursor: pointer; color: var(--muted); transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+    .pub-year-group { margin-bottom: 3rem; }
+    .pub-year-heading {
+      font-family: var(--font-mono); font-size: 0.72rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 1.2rem;
+      padding-bottom: 0.5rem; border-bottom: 1px solid var(--border);
+    }
+    .pub-item {
+      display: grid; grid-template-columns: 4px 1fr;
+      gap: 1.4rem; padding: 1.2rem 0; border-bottom: 1px solid var(--border);
+    }
+    .pub-item:last-child { border-bottom: none; }
+    .pub-accent-bar { width: 4px; background: var(--accent-light); border-radius: 2px; margin-top: 4px; }
+    .pub-title { font-size: 1rem; font-weight: 500; margin-bottom: 0.25rem; line-height: 1.4; }
+    .pub-authors { font-size: 0.88rem; color: var(--muted); font-style: italic; margin-bottom: 0.3rem; }
+    .pub-authors strong { color: var(--text); font-style: normal; }
+    .pub-venue { font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent); letter-spacing: 0.04em; margin-bottom: 0.5rem; }
+    .pub-links { display: flex; gap: 1rem; }
+    .pub-links a {
+      font-family: var(--font-mono); font-size: 0.64rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      border-bottom: 1px solid var(--border); transition: color 0.2s, border-color 0.2s;
+    }
+    .pub-links a:hover { color: var(--accent); border-color: var(--accent); }
+  </style>
+<link rel="stylesheet" href="css/site-polish.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<nav>
+  <a class="nav-logo" href="index.html">Mehdi Moradi</a>
+  <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+<li><a href="index.html">About</a></li>
+<li><a href="publications.html">Publications</a></li>
+<li><a href="cv.html" class="active">CV</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+<main id="main-content">
+  <div class="page-header fade-up">
+    <p class="eyebrow">Curriculum Vitae</p>
+    <h1>CV</h1>
+<p class="page-intro">Education, research experience, publications and skills in electrical machine design.</p>
+  </div>
+  <div class="cv-download-bar fade-up">
+    <p>A full PDF version of my CV is available to download.</p>
+    <a class="btn" href="assets/cv.pdf" target="_blank" rel="noopener noreferrer">Download PDF &darr;</a>
+  </div>
+  <div class="cv-tab-bar fade-up"><button class="cv-tab-btn active" onclick="switchTab('education',this)">Education</button><button class="cv-tab-btn" onclick="switchTab('research',this)">Research</button><button class="cv-tab-btn" onclick="switchTab('publications',this)">Publications</button><button class="cv-tab-btn" onclick="switchTab('conferences',this)">Conferences</button><button class="cv-tab-btn" onclick="switchTab('skills',this)">Skills</button><button class="cv-tab-btn" onclick="switchTab('references',this)">References</button></div>
+  <div class="cv-panel active" id="panel-education"><div class="cv-block"><p class="cv-block-title">Education</p><div class="cv-item"><div class="cv-date"><span class="todo">Start year</span> – present</div><div><p class="cv-role">PhD in Electrical Engineering</p><p class="cv-org">University of Cape Town, South Africa</p><p class="cv-desc">Thesis on additively manufactured rotors for axial-flux flux-switching permanent-magnet machines: design, rotor eddy-current loss and printed Fe–6.5%Si rotors.</p></div></div><div class="cv-item"><div class="cv-date"><span class="todo">Years</span></div><div><p class="cv-role"><span class="todo">MSc in …</span></p><p class="cv-org"><span class="todo">University, country</span></p><p class="cv-desc"><span class="todo">Thesis title</span></p></div></div><div class="cv-item"><div class="cv-date"><span class="todo">Years</span></div><div><p class="cv-role"><span class="todo">BSc in …</span></p><p class="cv-org"><span class="todo">University, country</span></p></div></div></div></div><div class="cv-panel" id="panel-research"><div class="cv-block"><p class="cv-block-title">Research Experience</p><div class="cv-item"><div class="cv-date"><span class="todo">Years</span></div><div><p class="cv-role">Axial-flux FSPM generator design</p><p class="cv-org">PhD project · University of Cape Town</p><p class="cv-desc">Analytical sizing of a 6 kW, 250 r/min axial-flux flux-switching PM generator; 3D and 2D finite-element models in ANSYS Maxwell; parameterised optimisation and HPC design exploration.</p></div></div><div class="cv-item"><div class="cv-date"><span class="todo">Years</span></div><div><p class="cv-role">Rotor eddy-current loss</p><p class="cv-org">PhD project · University of Cape Town</p><p class="cv-desc">Validated exact-arc 2D model of a 12/14 prototype (no-load, load, torque–angle, saturation, demagnetisation). Explained air-gap and rotor-frame harmonics with field-modulation theory, checked against FEA and a Python finite-volume solver.</p></div></div><div class="cv-item"><div class="cv-date"><span class="todo">Years</span></div><div><p class="cv-role">3D-printed soft-magnetic rotors</p><p class="cv-org">PhD project · with the CSIR</p><p class="cv-desc">Skin-depth and segmentation study for Fe–6.5%Si; design of coupon specimens for laser powder-bed fusion to measure B–H, loss, resistivity and retained slit width.</p></div></div><div class="cv-item"><div class="cv-date">2023</div><div><p class="cv-role">Additively manufactured windings</p><p class="cv-org">Conference study</p><p class="cv-desc">Design of a 1 kW axial-flux switched DC-excited machine; comparison of conventional and AM windings by 3D FEA.</p></div></div></div></div><div class="cv-panel" id="panel-publications"><div class="cv-block"><p class="cv-block-title">Publications</p><div class="pub-item" data-type="conference"><div class="pub-accent-bar"></div><div><div class="pub-title"><span class="todo">Title of your ICEMS 2023 paper on the axial-flux switched DC-excited machine with additively manufactured windings</span></div><div class="pub-authors"><strong>Moradi, M.</strong>, <span class="todo">co-authors</span></div><div class="pub-venue">International Conference on Electrical Machines and Systems (ICEMS) · 2023</div><div class="pub-links"></div></div></div><div class="pub-item" data-type="submitted"><div class="pub-accent-bar"></div><div><div class="pub-title">Axial-field flux-switching permanent-magnet machines: a review of fundamentals and topologies <span class="pub-badge">In preparation</span></div><div class="pub-authors"><strong>Moradi, M.</strong>, <span class="todo">co-authors</span></div><div class="pub-venue">Journal paper · in preparation</div><div class="pub-links"></div></div></div><div class="pub-item" data-type="submitted"><div class="pub-accent-bar"></div><div><div class="pub-title">Rotor surface loss in flux-switching PM machines by field-modulation analysis <span class="pub-badge">In preparation</span></div><div class="pub-authors"><strong>Moradi, M.</strong>, <span class="todo">co-authors</span></div><div class="pub-venue">Journal paper · in preparation</div><div class="pub-links"></div></div></div><div class="pub-item" data-type="submitted"><div class="pub-accent-bar"></div><div><div class="pub-title">Additively manufactured Fe–6.5%Si rotors with reduced eddy-current loss <span class="pub-badge">In preparation</span></div><div class="pub-authors"><strong>Moradi, M.</strong>, <span class="todo">co-authors</span></div><div class="pub-venue">Journal paper · in preparation</div><div class="pub-links"></div></div></div><p style="margin-top:1rem"><a class="btn" href="publications.html">All publications &rarr;</a></p></div></div><div class="cv-panel" id="panel-conferences"><div class="cv-block"><p class="cv-block-title">Conferences &amp; Presentations</p><div class="cv-item"><div class="cv-date">2023</div><div><p class="cv-role">International Conference on Electrical Machines and Systems (ICEMS)</p><p class="cv-org">Paper presentation</p></div></div><div class="cv-item"><div class="cv-date"><span class="todo">Year</span></div><div><p class="cv-role">Ansys conference</p><p class="cv-org">Poster · HPC design exploration of an axial-flux FSPM generator</p></div></div></div></div><div class="cv-panel" id="panel-skills"><div class="cv-block"><p class="cv-block-title">Skills</p><div class="skills-grid"><div><p class="skill-group-name">Simulation</p><div class="skill-tags"><span class="tag">ANSYS Maxwell 2D/3D</span><span class="tag">Finite-element analysis</span><span class="tag">HPC design exploration</span><span class="tag">Finite-volume methods</span></div></div><div><p class="skill-group-name">Programming</p><div class="skill-tags"><span class="tag">Python</span><span class="tag">MATLAB</span></div></div><div><p class="skill-group-name">Machine design</p><div class="skill-tags"><span class="tag">Axial-flux PM machines</span><span class="tag">Flux-switching machines</span><span class="tag">Analytical sizing</span><span class="tag">Loss analysis</span><span class="tag">Optimisation</span></div></div><div><p class="skill-group-name">Manufacturing</p><div class="skill-tags"><span class="tag">Additive manufacturing</span><span class="tag">Laser powder-bed fusion</span><span class="tag">Soft-magnetic materials</span><span class="tag">Coupon testing</span></div></div><div><p class="skill-group-name">Languages</p><div class="skill-tags"><span class="tag">English</span><span class="tag">Persian</span></div></div></div></div></div><div class="cv-panel" id="panel-references"><div class="cv-block"><p class="cv-block-title">References</p><div class="refs-grid"><div class="ref-card"><p class="ref-name"><span class="todo">Name</span></p><p class="ref-title"><span class="todo">Title</span></p><p class="ref-inst"><span class="todo">Institution</span></p></div><div class="ref-card"><p class="ref-name"><span class="todo">Name</span></p><p class="ref-title"><span class="todo">Title</span></p><p class="ref-inst"><span class="todo">Institution</span></p></div></div></div></div>
+</main>
+<footer>
+  © 2026 Mehdi Moradi · Hosted on <a href="https://pages.github.com">GitHub Pages</a>
+</footer>
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.cv-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.cv-tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
