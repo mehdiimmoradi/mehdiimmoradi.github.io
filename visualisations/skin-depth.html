@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How deep do eddy currents go? &mdash; Mehdi Moradi</title>
+<meta name="description" content="Interactive skin-depth calculator for soft-magnetic steels and 3D-printed Fe-6.5%Si.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+<style>
+
+:root{
+  color-scheme:light;
+  --bg:#f8f8f6;--surface:#fcfcfb;--surface-2:#f1f1ec;--ink:#141412;--ink-2:#4d4c48;--muted:#8a8883;
+  --rule:#e2e1da;--rule-2:#cdccc3;--mu:#eb6834;--g2:#2a78d6;--g3:#1baf7a;--basis:#4a3aa7;--wash:rgba(20,20,18,0.045);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0d0d0c;--surface:#1a1a19;--surface-2:#232321;--ink:#f4f3ef;--ink-2:#c3c2b7;--muted:#8d8b84;
+    --rule:#2c2c2a;--rule-2:#3c3b38;--mu:#d95926;--g2:#3987e5;--g3:#199e70;--basis:#9085e9;--wash:rgba(255,255,255,0.05);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0d0d0c;--surface:#1a1a19;--surface-2:#232321;--ink:#f4f3ef;--ink-2:#c3c2b7;--muted:#8d8b84;
+  --rule:#2c2c2a;--rule-2:#3c3b38;--mu:#d95926;--g2:#3987e5;--g3:#199e70;--basis:#9085e9;--wash:rgba(255,255,255,0.05);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;text-wrap:balance}
+.mono,.eyebrow,.tag,.links a,.foot{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+a{color:var(--ink);text-decoration-color:var(--rule-2);text-underline-offset:2px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.topbar-in{max-width:960px;margin-inline:auto;padding:9px 20px;display:flex;align-items:center;gap:14px}
+.backlink{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;flex:none;border:1px solid var(--rule-2);color:var(--ink-2);text-decoration:none;font-size:14px;line-height:1}
+.backlink:hover{background:var(--wash);color:var(--ink)}
+.brand{font-family:"Instrument Serif",serif;font-size:1.06rem;line-height:1;white-space:nowrap}
+.brand .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mu);margin-right:7px}
+.wrap{max-width:960px;margin-inline:auto;padding:0 20px 80px}
+.hero{max-width:67ch;margin:0 auto;padding:52px 0 18px}
+.hero .meta{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.hero h1{font-size:clamp(2.5rem,8vw,4.1rem);line-height:1.03;margin:0 0 .3em}
+.hero p{font-size:1.12rem;color:var(--ink-2);margin:0}
+section{margin-top:44px}
+.eyebrow{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--rule)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{border:1px solid var(--rule);border-radius:3px;background:var(--surface);padding:16px 18px 14px;display:flex;flex-direction:column;gap:8px}
+.card.feature{border-color:var(--rule-2);grid-column:1/-1}
+.card h2{font-size:1.5rem;line-height:1.15;margin:0}
+.card h2 a{text-decoration:none}
+.card h2 a:hover{text-decoration:underline}
+.card p{margin:0;color:var(--ink-2);font-size:.98rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.64rem;letter-spacing:.06em;padding:2px 8px;border-radius:99px;border:1px solid var(--rule-2);color:var(--ink-2);white-space:nowrap}
+.tag.new{border-color:var(--mu);color:var(--mu)}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:auto;padding-top:6px;border-top:1px solid var(--rule)}
+.links a{font-size:.72rem;letter-spacing:.03em;color:var(--ink);text-decoration:none;padding:3px 0}
+.links a::before{content:"\2192\00a0";color:var(--mu)}
+.links a:hover{text-decoration:underline}
+.links span{font-family:"IBM Plex Mono",monospace;font-size:.66rem;color:var(--muted)}
+.note{max-width:67ch;margin:40px auto 0;border-left:2px solid var(--rule-2);padding:2px 0 2px 18px;color:var(--ink-2);font-size:.95rem}
+.note b{color:var(--ink)}
+.foot{max-width:960px;margin:0 auto;padding:18px 20px 40px;border-top:1px solid var(--rule);font-size:.7rem;color:var(--muted)}
+.foot a{color:var(--ink-2)}
+@media (max-width:520px){.card.feature{grid-column:auto}}
+</style>
+<style>
+.panel{border:1px solid var(--rule);background:var(--surface);border-radius:3px;padding:18px 20px;margin-top:18px}
+.ctrl{display:grid;grid-template-columns:150px 1fr 120px;align-items:center;gap:12px;margin:10px 0;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--ink-2)}
+.ctrl input{width:100%;accent-color:var(--mu)}
+.ctrl output{text-align:right;color:var(--ink);font-weight:500}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.presets button{font-family:"IBM Plex Mono",monospace;font-size:.72rem;padding:5px 11px;border-radius:99px;border:1px solid var(--rule-2);background:transparent;color:var(--ink);cursor:pointer}
+.presets button:hover,.presets button.on{border-color:var(--mu);color:var(--mu)}
+.big{display:flex;flex-wrap:wrap;gap:28px;margin:14px 0 4px}
+.big div{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.big b{display:block;font-family:"Instrument Serif",serif;font-size:2.4rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink);line-height:1.1}
+.big b.mu{color:var(--mu)}
+canvas{width:100%;height:auto;display:block;margin-top:10px}
+.prose{max-width:67ch;margin:0 auto}
+.prose p{margin:0 0 1rem}
+.eq{font-family:"IBM Plex Mono",monospace;text-align:center;font-size:1rem;margin:1.2rem 0;color:var(--ink)}
+.legend{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--muted);margin-top:6px}
+@media(max-width:560px){.ctrl{grid-template-columns:1fr 100px}.ctrl label{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="backlink" href="index.html" title="Back">&larr;</a>
+  <span class="brand"><span class="dot"></span>Skin depth</span>
+</div></div>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="meta">Interactive note &middot; eddy currents &middot; 3 min</div>
+    <h1>How deep do eddy currents go?</h1>
+    <p>A changing magnetic field drives currents in the iron that carries it. Those currents push back against the field, so the field only gets a certain distance into the metal: the skin depth.</p>
+  </div>
+
+  <div class="prose">
+    <p>For a conductor with resistivity &rho; and relative permeability &mu;<sub>r</sub>, at frequency f, the skin depth is</p>
+    <p class="eq">&delta; = &radic;( 2&rho; / (&omega; &mu;<sub>0</sub> &mu;<sub>r</sub>) ),&nbsp;&nbsp; &omega; = 2&pi;f</p>
+    <p>If the iron is much thinner than &delta;, the field goes all the way through and eddy currents stay small. If it is thicker, the currents crowd near the surface and the loss rises quickly. That is why machine cores are made from thin laminations, and why 3D-printed solid cores need slits or segments.</p>
+  </div>
+
+  <div class="panel">
+    <div class="presets" id="presets">
+      <button data-rho="0.48" data-mur="4000">Silicon steel (~3%Si)</button>
+      <button data-rho="0.82" data-mur="3000" class="on">Fe&ndash;6.5%Si</button>
+      <button data-rho="0.10" data-mur="1000">Low-carbon steel</button>
+      <button data-rho="0.017" data-mur="1">Copper</button>
+    </div>
+    <div class="ctrl"><label for="f">Frequency f</label><input id="f" type="range" min="0" max="1000" step="1" value="0"><output id="fo"></output></div>
+    <div class="ctrl"><label for="mur">Permeability &mu;<sub>r</sub></label><input id="mur" type="range" min="0" max="1000" step="1" value="0"><output id="muro"></output></div>
+    <div class="ctrl"><label for="rho">Resistivity &rho;</label><input id="rho" type="range" min="0" max="1000" step="1" value="0"><output id="rhoo"></output></div>
+    <div class="ctrl"><label for="t">Layer thickness t</label><input id="t" type="range" min="0.05" max="5" step="0.05" value="2"><output id="to"></output></div>
+    <div class="big">
+      <div>Skin depth &delta;<b class="mu" id="d"></b></div>
+      <div>Thickness / &delta;<b id="ratio"></b></div>
+      <div>Verdict<b id="verdict" style="font-size:1.5rem"></b></div>
+    </div>
+    <canvas id="c" width="900" height="300" aria-label="Flux density across the layer"></canvas>
+    <p class="legend">Flux density across the thickness of one layer, relative to its value at the surface. A flat curve means the field fills the layer; a deep dip in the middle means the eddy currents push the field out to the surfaces.</p>
+  </div>
+
+  <div class="prose" style="margin-top:28px">
+    <p><b>Try this.</b> Pick Fe&ndash;6.5%Si and set the frequency to 25&nbsp;Hz: the skin depth is about 1.7&nbsp;mm. At 175&nbsp;Hz it drops to about 0.6&nbsp;mm. A low-speed generator rotor sees low frequencies, but harmonics from the slots arrive at several times the base frequency, and those set how fine the slits in a printed rotor must be.</p>
+    <p>The numbers here use a constant, linear permeability. Real steel saturates, so &mu;<sub>r</sub> changes with flux density and the skin depth changes with it. Treat the result as a first estimate and check the design with finite-element analysis.</p>
+  </div>
+</main>
+<div class="foot">&copy; 2026 Mehdi Moradi &middot; <a href="index.html">All interactive notes</a> &middot; <a href="../blog.html">Blog</a></div>
+
+<script>
+(function(){
+  const mu0=4e-7*Math.PI;
+  const $=id=>document.getElementById(id);
+  const fS=$('f'),mS=$('mur'),rS=$('rho'),tS=$('t');
+  const L=(lo,hi)=>v=>Math.pow(10,Math.log10(lo)+v/1000*(Math.log10(hi)-Math.log10(lo)));
+  const lf=L(1,2000), lm=L(1,20000), lr=L(0.01,2);
+  const inv=(fn,x)=>{let lo=0,hi=1000;for(let i=0;i<40;i++){const m=(lo+hi)/2;fn(m)<x?lo=m:hi=m;}return Math.round(lo);};
+  const fmt=(x,d)=>x>=100?Math.round(x).toLocaleString():x.toFixed(d);
+  function set(rho,mur){rS.value=inv(lr,rho);mS.value=inv(lm,mur);draw();}
+  document.querySelectorAll('#presets button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#presets button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    set(+b.dataset.rho,+b.dataset.mur);}));
+  [fS,mS,rS,tS].forEach(s=>s.addEventListener('input',()=>{
+    if(s===mS||s===rS)document.querySelectorAll('#presets button').forEach(x=>x.classList.remove('on'));draw();}));
+  const cv=$('c'),ctx=cv.getContext('2d');
+  const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#888';
+  const mag=a=>Math.hypot(Math.cosh(a)*Math.cos(a),Math.sinh(a)*Math.sin(a)); // |cosh((1+j)a)|: flux density in a slab
+  function draw(){
+    const f=lf(+fS.value),mur=lm(+mS.value),rhoU=lr(+rS.value),t=+tS.value;
+    const d=Math.sqrt(2*rhoU*1e-6/(2*Math.PI*f*mu0*mur))*1000; // mm
+    $('fo').textContent=fmt(f,1)+' Hz';
+    $('muro').textContent=fmt(mur,0);
+    $('rhoo').textContent=rhoU.toFixed(rhoU<0.1?3:2)+' µΩ·m';
+    $('to').textContent=t.toFixed(2)+' mm';
+    $('d').textContent=(d>=10?d.toFixed(0):d>=1?d.toFixed(2):d.toFixed(3))+' mm';
+    const r=t/d;$('ratio').textContent=r.toFixed(2);
+    $('verdict').textContent=r<0.5?'Thin enough':r<2?'Borderline':'Too thick';
+    const W=cv.width,H=cv.height,p=44,top=20,h=H-64;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle=css('--wash');ctx.fillRect(p,top,W-2*p,h);
+    ctx.strokeStyle=css('--rule-2');ctx.lineWidth=1;ctx.strokeRect(p,top,W-2*p,h);
+    const edge=mag(t/2/d);
+    ctx.beginPath();ctx.strokeStyle=css('--mu');ctx.lineWidth=3;
+    for(let i=0;i<=240;i++){const x=-t/2+t*i/240;const v=mag(x/d)/edge;const X=p+(W-2*p)*i/240;const Y=top+h*(1-v);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}
+    ctx.stroke();
+    ctx.fillStyle=css('--muted');ctx.font='13px "IBM Plex Mono", monospace';
+    ctx.fillText('surface',p,H-24);ctx.fillText('centre',W/2-24,H-24);ctx.fillText('surface',W-p-58,H-24);
+    ctx.fillText('1.0',8,top+6);ctx.fillText('0',24,top+h);
+  }
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+  fS.value=inv(lf,25);
+  set(0.82,3000);
+})();
+</script>
+</body>
+</html>

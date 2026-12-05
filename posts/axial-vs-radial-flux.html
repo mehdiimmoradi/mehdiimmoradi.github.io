@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Axial flux or radial flux? — Mehdi Moradi</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    /* ── Post header ── */
+    .post-header { padding: 3.5rem 0 2.5rem; border-bottom: 1px solid var(--border); margin-bottom: 2.5rem; }
+    .post-meta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .post-category { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+    .post-date    { font-family: var(--font-mono); font-size: 0.62rem; color: var(--muted); }
+    .post-read-time { font-family: var(--font-mono); font-size: 0.62rem; color: var(--muted); }
+    .post-meta-sep { color: var(--border); }
+    .post-title {
+      font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 500;
+      line-height: 1.18; letter-spacing: -0.015em; margin-bottom: 1rem;
+    }
+    .post-subtitle { font-size: 1.05rem; color: var(--muted); line-height: 1.6; font-style: italic; max-width: 620px; }
+
+    /* ── Post body ── */
+    .post-body p  { margin-bottom: 1.3rem; font-size: 1rem; line-height: 1.82; }
+    .post-body h2 {
+      font-family: var(--font-serif); font-size: 1.55rem; font-weight: 500;
+      margin: 2.8rem 0 0.9rem; letter-spacing: -0.01em;
+      padding-bottom: 0.5rem; border-bottom: 1px solid var(--border);
+    }
+    .post-body h3 { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 500; margin: 2rem 0 0.6rem; }
+    .post-body ul, .post-body ol { margin: 0 0 1.3rem 1.4rem; line-height: 1.78; }
+    .post-body li { margin-bottom: 0.3rem; font-size: 1rem; }
+    .post-body blockquote {
+      border-left: 3px solid var(--accent); margin: 1.8rem 0;
+      padding: 0.5rem 0 0.5rem 1.4rem;
+      color: var(--muted); font-style: italic; font-size: 1rem;
+    }
+    .post-body code {
+      font-family: var(--font-mono); font-size: 0.82rem;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 0.15rem 0.4rem; border-radius: 3px;
+    }
+    .post-body pre {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.2rem 1.4rem;
+      overflow-x: auto; margin-bottom: 1.4rem;
+    }
+    .post-body pre code { background: none; border: none; padding: 0; font-size: 0.83rem; line-height: 1.65; }
+    .post-body figure { margin: 2rem 0; }
+    .post-body figure img { width: 100%; border-radius: var(--radius); border: 1px solid var(--border); }
+    .post-body figcaption { font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); margin-top: 0.55rem; }
+    .post-body strong { font-weight: 500; color: var(--text); }
+    .post-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ── Post footer ── */
+    .post-footer {
+      margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .post-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .back-link {
+      font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--accent); }
+
+    </style>
+<link rel="stylesheet" href="../css/site-polish.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<nav>
+  <a class="nav-logo" href="../index.html">Mehdi Moradi</a>
+  <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+<li><a href="../index.html">About</a></li>
+<li><a href="../publications.html">Publications</a></li>
+<li><a href="../cv.html">CV</a></li>
+<li><a href="../projects.html">Projects</a></li>
+<li><a href="../visualisations/index.html">Interactive notes</a></li>
+<li><a href="../blog.html" class="active">Blog</a></li>
+<li><a href="../contact.html">Contact</a></li>
+</ul>
+</nav>
+<main id="main-content">
+  <div class="post-header fade-up">
+    <div class="post-meta">
+      <span class="post-category">Machines</span>
+      <span class="post-meta-sep">·</span>
+      <span class="post-date">December 2026</span>
+      <span class="post-meta-sep">·</span>
+      <span class="post-read-time">5 min read</span>
+    </div>
+    <h1 class="post-title">Axial flux or radial flux? A short introduction</h1>
+    <p class="post-subtitle">Why turning the magnetic field by ninety degrees gives flat, high-torque machines, and what that costs in manufacturing.</p>
+  </div>
+
+  <div class="post-body fade-up">
+
+    <p>Most electric motors you have seen are <strong>radial-flux</strong> machines. A cylindrical rotor spins inside a cylindrical stator, and the magnetic field crosses the air gap in the radial direction, from the rotor surface outwards to the stator teeth. The torque is produced on the curved surface of a cylinder.</p>
+
+    <p>In an <strong>axial-flux</strong> machine the field crosses the air gap parallel to the shaft. The rotor and stator are discs that face each other, and the torque is produced on the flat face of the disc. The machine looks more like a pancake than a can.</p>
+
+    <h2>Why the shape matters</h2>
+
+    <p>Torque comes from force acting at a radius. In a disc machine, the active material sits at a large radius over the whole face of the disc, so a short, wide machine can produce a lot of torque for its mass and volume. This is why axial-flux machines are popular where space is short and torque is high: in-wheel motors, electric aircraft, and direct-drive generators that turn slowly, such as small wind turbines.</p>
+
+    <p>Disc machines also stack well. Two rotors can sandwich one stator, or several stator and rotor discs can be placed along the same shaft, which raises the torque without making the machine wider.</p>
+
+    <h2>What it costs</h2>
+
+    <ul>
+      <li><strong>Harder to build.</strong> The flux path in the iron is three-dimensional, so the stator cannot simply be stamped from flat laminations and stacked. Cores are often wound from steel tape, made from soft-magnetic composites, or segmented.</li>
+      <li><strong>Large axial forces.</strong> The magnets pull the discs towards each other with a strong force, and the air gap must be held constant against it.</li>
+      <li><strong>Harder to analyse.</strong> Accurate design usually needs 3D finite-element models, which are slow. A common shortcut is to cut the machine at its mean radius and study it as a 2D linear machine.</li>
+    </ul>
+
+    <h2>Where additive manufacturing comes in</h2>
+
+    <p>The three-dimensional flux path that makes axial-flux machines hard to build with laminations is exactly where 3D printing helps. A printed core can follow the flux path freely. The catch is that a solid printed core carries large eddy currents, so it needs slits, segments or other patterns to break them up. That trade-off, between cutting losses and keeping as much iron as possible, is the subject of my PhD.</p>
+
+    <blockquote>
+      Try the <a href="../visualisations/skin-depth.html">skin-depth interactive note</a> to see how thin the iron must be at a given frequency.
+    </blockquote>
+
+  </div>
+
+  <div class="post-footer fade-up">
+    <div class="post-tags">
+      <span class="tag">Axial flux</span>
+      <span class="tag">Machine design</span>
+      <span class="tag">Additive manufacturing</span>
+    </div>
+    <a class="back-link" href="../blog.html">&larr; Back to blog</a>
+  </div>
+</main>
+<footer>
+  © 2026 Mehdi Moradi · Hosted on <a href="https://pages.github.com">GitHub Pages</a>
+</footer>
+</body>
+</html>

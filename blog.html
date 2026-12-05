@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog — Mehdi Moradi</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .blog-list { display: flex; flex-direction: column; }
+
+    /* ── Standard single-link blog item ── */
+    .blog-item {
+      display: grid; grid-template-columns: 100px 1fr;
+      gap: 1.5rem; padding: 1.6rem 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none; color: inherit; transition: color 0.2s;
+    }
+    .blog-item:first-child { border-top: 1px solid var(--border); }
+    .blog-item:hover .blog-title { color: var(--accent); }
+
+    /* ── Group entry (non-link parent row) ── */
+    .blog-group {
+      display: grid; grid-template-columns: 100px 1fr;
+      gap: 1.5rem; padding: 1.6rem 0 0.6rem;
+      border-top: 1px solid var(--border);
+    }
+    .blog-group-body { display: flex; flex-direction: column; }
+    .blog-title { font-size: 1.05rem; font-weight: 500; margin-bottom: 0.3rem; line-height: 1.35; transition: color 0.2s; }
+    .blog-excerpt { font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+
+    /* ── Sub-links that live inside a group ── */
+    .blog-subitems {
+      display: flex; flex-direction: column; gap: 0;
+      margin-left: 115px;               /* aligns with content col */
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .blog-subitem {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      padding: 0.65rem 0.75rem; border-radius: 6px;
+      text-decoration: none; color: inherit;
+      transition: background 0.18s, color 0.18s;
+    }
+    .blog-subitem:hover { background: var(--surface, rgba(0,0,0,0.03)); }
+    .blog-subitem:hover .sub-title { color: var(--accent); }
+    .sub-icon {
+      flex-shrink: 0; width: 28px; height: 28px; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      background: var(--surface, rgba(0,0,0,0.04));
+      border: 1px solid var(--border);
+      margin-top: 0.1rem;
+    }
+    .sub-text { display: flex; flex-direction: column; gap: 0.15rem; }
+    .sub-label {
+      font-family: var(--font-mono); font-size: 0.58rem;
+      letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent);
+    }
+    .sub-title {
+      font-size: 0.9rem; font-weight: 500; line-height: 1.3;
+      transition: color 0.18s;
+    }
+    .sub-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── Shared date/meta column ── */
+    .blog-date-col { display: flex; flex-direction: column; align-items: flex-start; padding-top: 0.3rem; }
+    .blog-date { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); line-height: 1.4; }
+    .blog-category { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); margin-top: 0.4rem; }
+    .blog-read-time { font-family: var(--font-mono); font-size: 0.64rem; color: var(--muted); margin-top: 0.5rem; }
+
+    .blog-empty {
+      padding: 3rem 0; text-align: center;
+      font-family: var(--font-mono); font-size: 0.75rem;
+      color: var(--muted); letter-spacing: 0.06em;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 560px) {
+      .blog-item  { grid-template-columns: 1fr; gap: 0.5rem; }
+      .blog-group { grid-template-columns: 1fr; gap: 0.5rem; }
+      .blog-date-col { flex-direction: row; gap: 0.8rem; align-items: center; }
+      .blog-subitems { margin-left: 0; }
+    }
+  </style>
+<link rel="stylesheet" href="css/site-polish.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<nav>
+  <a class="nav-logo" href="index.html">Mehdi Moradi</a>
+  <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+<li><a href="index.html">About</a></li>
+<li><a href="publications.html">Publications</a></li>
+<li><a href="cv.html">CV</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="visualisations/index.html">Interactive notes</a></li>
+<li><a href="blog.html" class="active">Blog</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+<main id="main-content">
+  <div class="page-header fade-up">
+    <p class="eyebrow">Writing &amp; Notes</p>
+    <h1>Blog</h1>
+<p class="page-intro">Notes on electrical machines: how they work, how they are designed, and what additive manufacturing changes.</p>
+  </div>
+
+  <a class="feature-link fade-up" href="visualisations/skin-depth.html"><span>Interactive note &middot; try it yourself</span><strong>How deep do eddy currents go?</strong><p>Move the sliders for frequency, permeability and resistivity and watch the skin depth change, from laminated steel to 3D-printed Fe&ndash;6.5%Si. Open the interactive note &rarr;</p></a>
+
+<div class="blog-list fade-up">
+
+    <!-- ── To add a post: copy posts/axial-vs-radial-flux.html, rename it, edit it, then copy one <a class="blog-item"> block below ── -->
+
+    <a class="blog-item" href="posts/axial-vs-radial-flux.html">
+      <div class="blog-date-col">
+        <span class="blog-date">Dec<br>2026</span>
+        <span class="blog-category">Machines</span>
+        <span class="blog-read-time">5 min</span>
+      </div>
+      <div>
+        <p class="blog-title">Axial flux or radial flux? A short introduction</p>
+        <p class="blog-excerpt">Why turning the magnetic field by ninety degrees gives flat, high-torque machines, and what that costs in manufacturing.</p>
+      </div>
+    </a>
+
+    <a class="blog-item" href="visualisations/skin-depth.html">
+      <div class="blog-date-col">
+        <span class="blog-date">Dec<br>2026</span>
+        <span class="blog-category">Interactive</span>
+        <span class="blog-read-time">3 min</span>
+      </div>
+      <div>
+        <p class="blog-title">Skin depth in soft-magnetic steel</p>
+        <p class="blog-excerpt">An interactive note on why rotors are laminated or slit, and how thin the layers must be at a given frequency.</p>
+      </div>
+    </a>
+
+  </div>
+  <p class="blog-empty">More posts on electrical machines coming soon</p>
+</main>
+<footer>
+  © 2026 Mehdi Moradi · Hosted on <a href="https://pages.github.com">GitHub Pages</a>
+</footer>
+</body>
+</html>
